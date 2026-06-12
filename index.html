@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="status">Pronto</div>
+  <button onclick="falar('Nova mensagem do RH')">Ler Notificação</button>
+  <button onclick="enviarAlerta()" class="alerta">Alerta Segurança</button>
+
+  <script>
+    const API = 'api.php';
+    
+    function falar(texto) {
+      document.getElementById('status').innerText = texto;
+      speechSynthesis.speak(new SpeechSynthesisUtterance(texto));
+    }
+    
+    function enviarAlerta() {
+      fetch(API, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'msg=Alerta de emergência do relógio'
+      }).then(() => falar('Alerta enviado'));
+    }
+  </script>
+</body>
+</html>
